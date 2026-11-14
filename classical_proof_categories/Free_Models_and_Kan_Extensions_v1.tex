@@ -1,0 +1,425 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\Set}{\mathbf{Set}}
+\newcommand{\Mod}{\operatorname{Mod}}
+\newcommand{\Lan}{\operatorname{Lan}}
+\newcommand{\Lex}{\operatorname{Lex}}
+\newcommand{\Nat}{\operatorname{Nat}}
+\title{Free models and Kan extensions}
+\author{Florian Lengyel}
+\date{November 14, 2026\quad Version 1}
+\hypersetup{pdftitle={Free models and Kan extensions},pdfauthor={Florian Lengyel}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Free categories for typed equational presentations, and their quotients
+by morphism equation schemes, can be described as left Kan extensions
+between finite-limit theories. We give the free-model universal property,
+prove preservation of finite limits by the relevant Kan extensions, and
+identify the Kan extension for an equational quotient. The construction
+applies to substitution-stable quotients of free classical proof
+categories in each of the $B_1$--$B_5$ signatures.
+\end{abstract}
+
+\section{Typed presentations and equational quotients}
+
+\begin{definition}
+A \emph{typed equational presentation} consists of a finitary equational
+theory of objects and a categorical presentation of morphisms. For each
+tuple of object parameters, a morphism operation has the form
+\[
+ \omega:\prod_{j=1}^{n}\mathcal C(A_j,B_j)
+             \longrightarrow\mathcal C(A,B),
+\]
+where $n$ is finite, possibly zero, and $A_j,B_j,A,B$ are object terms.
+Identities and composition are among the operations. Object formation is
+independent of morphisms. The morphism equations have parallel sides and
+hold uniformly under substitutions of objects and morphisms of the
+indicated types.
+\end{definition}
+
+The object parameters for composition are $A,B,C$; its domain is
+$\mathcal C(B,C)\times\mathcal C(A,B)$ and its codomain is
+$\mathcal C(A,C)$. A \emph{strict morphism of models} is a functor
+preserving all the chosen object and morphism operations exactly.
+Throughout, the signatures and sets of equations are small.
+
+Fix a set $S$ of object generators. Its \emph{atom graph} has vertex set
+$S$ and no edges. Let $\mathcal G$ be free on this graph for the
+presentation. Its objects are object terms on $S$, modulo the object
+equations; its morphisms are well-typed terms modulo the morphism
+equations. For every model $\mathcal D$, restriction to $S$ gives a
+bijection between strict morphisms $\mathcal G\to\mathcal D$ and
+functions $S\to\operatorname{Ob}\mathcal D$.
+
+A \emph{congruence} on $\mathcal G$ is an equivalence relation on each
+hom-set compatible with every morphism operation. A \emph{morphism
+equation scheme} is an equation between parallel terms with finitely
+many object and morphism variables. Its instances substitute object
+terms and morphisms of the prescribed types. For a set $E$ of such
+schemes, write $\rho_E$ for the least congruence containing all their
+instances in $\mathcal G$.
+
+\begin{proposition}\label{prop:quotient}
+The category $\mathcal C_E$ with
+\[
+ \operatorname{Ob}\mathcal C_E=\operatorname{Ob}\mathcal G,
+ \qquad
+ \mathcal C_E(A,B)=\mathcal G(A,B)/\rho_E(A,B)
+\]
+is free on $S$ for the presentation with $E$ adjoined. The quotient
+functor $Q_E:\mathcal G\to\mathcal C_E$ fixes objects and sends a
+morphism to its equivalence class. Moreover,
+\[
+ \mathcal C_E(A,B)\ne\varnothing
+ \quad\Longleftrightarrow\quad
+ \mathcal G(A,B)\ne\varnothing.
+\]
+The congruence $\rho_E$ is stable under substitution of object terms for
+the generators in $S$.
+\end{proposition}
+\begin{proof}
+Define the operations on classes by
+$\omega([u_1],\ldots,[u_n])=[\omega(u_1,\ldots,u_n)]$.
+The congruence makes the definition independent of representatives.
+Every tuple of classes in a domain has representatives of the same
+types in $\mathcal G$. The equations of the presentation and all
+instances of $E$ therefore hold in $\mathcal C_E$.
+
+Let $\mathcal D$ satisfy $E$, and assign an object of $\mathcal D$ to
+each element of $S$. The unique strict morphism
+$H:\mathcal G\to\mathcal D$ extending this assignment identifies
+every instance of $E$. Its kernel contains $\rho_E$, so it factors
+uniquely as $H=\bar H Q_E$, with
+$\bar H:\mathcal C_E\to\mathcal D$ strict. This is the required
+universal property. A quotient of a set is empty exactly when the set
+is empty. Finally, substitutions take instances of $E$ to instances
+and commute with the operations, so they preserve $\rho_E$.
+\end{proof}
+
+\begin{proposition}\label{prop:converse}
+Suppose $S$ is countably infinite. Every congruence $\rho$ on
+$\mathcal G$ stable under substitution of object terms for generators
+is $\rho_E$ for a set $E$ of morphism equation schemes with object
+variables and no free morphism variables.
+\end{proposition}
+\begin{proof}
+For every pair $u\mathrel\rho v$, choose parallel term representatives.
+Replace the finitely many generators occurring in them by distinct
+object variables, and put the resulting equation in $E$. Each instance
+belongs to $\rho$: assign the variables arbitrary object terms and
+extend this assignment to a substitution on $S$. The original pair is
+also an instance. Thus $\rho_E\subseteq\rho$ and
+$\rho\subseteq\rho_E$.
+\end{proof}
+
+\section{Finite-limit theories}
+
+A \emph{finite-limit theory} is a small category $\mathbb T$ with
+finite limits. Its models in $\Set$ are the \emph{left exact} functors,
+that is, the functors preserving finite limits. Put
+\[
+ \Mod(\mathbb T)=\Lex(\mathbb T,\Set),
+\]
+with natural transformations as morphisms. This is Kelly's convention
+\cite[\S9]{Kelly}.
+
+Let $\mathbb P$ be the free finite-limit category on objects $O,M$ and
+morphisms $\operatorname{src},\operatorname{tgt}:M\to O$. To give a
+model of $\mathbb P$ is to give a directed graph, with vertex set the
+value at $O$ and edge set the value at $M$. Natural transformations
+give graph morphisms. The atom graph determines a model
+$X_S:\mathbb P\to\Set$ with
+\[
+ X_S(O)=S,\qquad X_S(M)=\varnothing.
+\]
+
+A typed equational presentation determines a finite-limit theory
+$\mathbb T$. Begin with the graph sorts $O,M$. For an object operation
+of arity $n$, adjoin a morphism $O^n\to O$. A tuple of morphisms with
+given endpoints is represented by a finite limit of products of $O$
+and $M$. Adjoin each morphism operation on this domain and impose its
+endpoint equations. For example, composition has domain
+\[
+ M\mathbin{\times}_{O}M
+   =\{(v,u):\operatorname{src}(v)=\operatorname{tgt}(u)\}
+\]
+in every set-valued model. Identities are represented by a morphism
+$O\to M$. Each defining equation is an equality of parallel morphisms
+from the finite-limit object representing its variables. Completing
+this presentation under finite limits gives $\mathbb T$.
+
+The graph sorts give a left exact functor
+$i:\mathbb P\to\mathbb T$. Restriction along $i$ is the functor
+\[
+ i^*:\Mod(\mathbb T)\longrightarrow\Mod(\mathbb P),
+ \qquad N\longmapsto Ni.
+\]
+For a small categorical model $\mathcal C$, write
+$M_{\mathcal C}:\mathbb T\to\Set$ for its associated model. In
+particular,
+\[
+ M_{\mathcal C}(iO)=\operatorname{Ob}\mathcal C,
+ \qquad M_{\mathcal C}(iM)=\operatorname{Mor}\mathcal C.
+\]
+Under this description, natural transformations correspond to strict
+morphisms of the categorical models. The finite-limit domains ensure
+that all operations are defined on every tuple of the specified types.
+
+\section{Left Kan extensions of models}
+
+For a functor $i:\mathbb P\to\mathbb T$ and
+$X:\mathbb P\to\Set$, a \emph{left Kan extension} is a functor
+$\Lan_iX:\mathbb T\to\Set$ equipped with
+$\eta:X\Rightarrow(\Lan_iX)i$ such that composition with $\eta$
+gives a natural bijection
+\[
+ \Nat(\Lan_iX,N)\cong\Nat(X,Ni)
+ \qquad(N:\mathbb T\to\Set).
+\]
+For small $\mathbb P$, it exists; at $t\in\mathbb T$ it is the
+colimit of $X(p)$ over pairs $(p,a)$ with $a:ip\to t$. A morphism
+$(p,a)\to(p',a')$ in this indexing category is a morphism
+$u:p\to p'$ with $a=a'i(u)$; the diagram sends it to $X(u)$.
+
+\begin{theorem}\label{thm:kan}
+Let $i:\mathbb P\to\mathbb T$ be a left exact functor between small
+finite-limit theories. For every model $X:\mathbb P\to\Set$, the
+functor $\Lan_iX$ is left exact. Thus $\Lan_i$ is left adjoint to
+$i^*$ on categories of models:
+\[
+ \Mod(\mathbb T)(\Lan_iX,N)
+ \cong\Mod(\mathbb P)(X,Ni).
+\]
+\end{theorem}
+\begin{proof}
+The result is the set-valued case of Kelly's
+\cite[Theorem~6.12 and (9.5)]{Kelly}. We give the argument.
+
+The category of elements $\int X$ has objects $(p,x)$, where
+$p\in\mathbb P$ and $x\in X(p)$. A morphism
+$(p,x)\to(q,y)$ is a morphism $u:p\to q$ with $X(u)(x)=y$.
+This category is cofiltered. Indeed, if $1$ is terminal in
+$\mathbb P$, then $X(1)$ is a singleton, so $\int X$ is nonempty.
+For two objects $(p,x),(q,y)$, the unique element of $X(p\times q)$
+with projections $x,y$ gives an object mapping to both. If two
+element morphisms over $u,v:p\to q$ are parallel, then
+$X(u)(x)=X(v)(x)$. Preservation of the equalizer of $u,v$ supplies
+an element over that equalizer mapping to $x$, and hence a morphism
+equalizing the two element morphisms.
+
+For $(p,x)\in\int X$, define
+\[
+ \alpha_{p,x}:\mathbb P(p,-)\Rightarrow X,
+ \qquad (\alpha_{p,x})_q(a)=X(a)(x).
+\]
+An element morphism over $u:p\to q$ gives precomposition by $u$,
+from $\mathbb P(q,-)$ to $\mathbb P(p,-)$. The transformations
+$\alpha_{p,x}$ exhibit
+\begin{equation}\label{eq:density}
+ X\cong\operatorname*{colim}_{(p,x)\in(\int X)^{\mathrm{op}}}
+                  \mathbb P(p,-).
+\end{equation}
+To check this pointwise at $q$, represent an element of the colimit by
+$(p,x,a)$ with $a:p\to q$. Its image is $X(a)(x)$. Every
+$y\in X(q)$ is represented by $(q,y,1_q)$. The element morphism over
+$a$ identifies $(p,x,a)$ with $(q,X(a)(x),1_q)$, proving injectivity
+as well as surjectivity. The indexing category in
+\eqref{eq:density} is filtered.
+
+Left Kan extension preserves colimits and sends
+$\mathbb P(p,-)$ to $\mathbb T(ip,-)$. The latter identity follows
+from the Kan universal property and the covariant Yoneda lemma:
+both represent the functor $N\mapsto N(ip)$ on
+$[\mathbb T,\Set]$. It follows that
+\[
+ \Lan_iX\cong
+ \operatorname*{colim}_{(p,x)\in(\int X)^{\mathrm{op}}}
+                 \mathbb T(ip,-).
+\]
+Representables preserve limits, and filtered colimits of sets commute
+with finite limits. Thus $\Lan_iX$ is left exact. Restriction along
+the left exact functor $i$ preserves models, so the Kan adjunction
+on functor categories restricts to the displayed adjunction.
+\end{proof}
+
+\begin{corollary}\label{cor:free}
+For the graph theory $\mathbb P$, atom model $X_S$ and presentation
+theory $\mathbb T$ above,
+\[
+ M_{\mathcal G}\cong\Lan_iX_S.
+\]
+Equivalently, for every model $N:\mathbb T\to\Set$ there is a natural
+bijection
+\[
+ \Mod(\mathbb T)(M_{\mathcal G},N)
+       \cong\Set(S,N(iO)).
+\]
+\end{corollary}
+\begin{proof}
+A graph morphism from the atom graph is determined by its function on
+vertices. Theorem~\ref{thm:kan} therefore gives the displayed universal
+property for $\Lan_iX_S$. The defining universal property of
+$\mathcal G$ gives the same property for $M_{\mathcal G}$. The
+isomorphism follows by uniqueness of a representing object.
+\end{proof}
+
+\section{Adjoining equations}
+
+Let $E$ be a set of parallel morphism equation schemes. Adjoining these
+equations to $\mathbb T$ gives a finite-limit theory $\mathbb T_E$
+and a left exact functor $q_E:\mathbb T\to\mathbb T_E$. Restriction
+along $q_E$ identifies its models with the models of $\mathbb T$
+satisfying $E$.
+
+\begin{proposition}\label{prop:kan-quotient}
+The quotient of Proposition~\ref{prop:quotient} satisfies
+\[
+ M_{\mathcal C_E}\cong\Lan_{q_Ei}X_S
+       \cong\Lan_{q_E}M_{\mathcal G}.
+\]
+The types in this formula are
+\[
+ M_{\mathcal G}:\mathbb T\to\Set,
+ \qquad M_{\mathcal C_E}:\mathbb T_E\to\Set.
+\]
+\end{proposition}
+\begin{proof}
+Apply Corollary~\ref{cor:free} to the presentation with $E$ adjoined
+to obtain the first isomorphism. For a model
+$N:\mathbb T_E\to\Set$, the two Kan adjunctions give
+\begin{align*}
+ \Mod(\mathbb T_E)(\Lan_{q_E}\Lan_iX_S,N)
+ &\cong\Mod(\mathbb T)(\Lan_iX_S,Nq_E)\\
+ &\cong\Mod(\mathbb P)(X_S,Nq_Ei).
+\end{align*}
+The same last functor is represented by $\Lan_{q_Ei}X_S$.
+Corollary~\ref{cor:free} now gives the second isomorphism.
+\end{proof}
+
+The requirement that operation domains depend only on object parameters
+matters for the hom-set quotient.
+For example, in finite sets the equalizer of the distinct maps
+$a,b:1\to2$ is $0\to1$. Identifying $a$ and $b$ while keeping the
+objects and this chosen equalizer would require the identity of $1$
+to factor through $0\to1$. There is no morphism $1\to0$. The
+factorization operation is defined when an equation holds, so adjoining
+equations can enlarge its domain. The finite-limit-theory construction
+still describes the free model of such an extended theory, but the
+hom-set quotient of Proposition~\ref{prop:quotient} applies to the
+typed equational presentations specified in Section~1.
+
+\section{Classical proof categories}
+
+Let $S$ be a countably infinite set of propositional letters. Formula
+objects are generated by the literals $p,\bar p$ for $p\in S$, the
+constants $t,f$, and the binary connectives $\wedge,\vee$. Negation
+is involutive, interchanges $t,f$, and satisfies the De Morgan
+equations. Write $\mathcal F_i$ for the free $B_i$-category on $S$,
+where $1\le i\le5$, and $\mathcal F$ for the free weakly flat,
+contractible $B_5$-category. We use Stra\ss burger's presentations
+\cite[\S\S5--8]{Strassburger}. These consist of the chosen object and
+morphism operations and equations; their free models are taken with
+strict operation-preserving functors.
+
+For objects $U,V$, put
+\[
+ \pi^1_{U,V}=\rho_U(1_U\wedge\Pi_V):U\wedge V\to U,
+ \qquad
+ \pi^2_{U,V}=\lambda_V(\Pi_U\wedge1_V):U\wedge V\to V,
+\]
+where $\Pi_V:V\to t$ is weakening and $\lambda,\rho$ are the
+monoidal unitors. Contraction has type $\Delta_X:X\to X\wedge X$.
+With $X=(A\wedge B)\vee(C\wedge D)$, medial satisfies
+\begin{equation}\label{eq:medial}
+ m_{A,B,C,D}=
+ \bigl((\pi^1_{A,B}\vee\pi^1_{C,D})
+       \wedge(\pi^2_{A,B}\vee\pi^2_{C,D})\bigr)\Delta_X
+\end{equation}
+by \cite[Theorem~7.2(iv)--(v)]{Strassburger}. Both sides have type
+$X\to(A\vee C)\wedge(B\vee D)$. The right-hand side is a $B_1$
+term. Nullary medial is cocontraction $\nabla_t:t\vee t\to t$.
+Thus every morphism term of $\mathcal F$ can be expressed in the
+$B_1$ signature.
+
+\begin{proposition}\label{prop:lower}
+Let $\mathcal C=\mathcal F/\rho$, where $\rho$ is a
+substitution-stable logical congruence. For each $1\le i\le5$,
+the strict functor $p_i:\mathcal F_i\to\mathcal C$ extending the
+identity on $S$ is surjective on every hom-set. Its kernel is
+substitution-stable. There is therefore a set $E_{i,\rho}$ of
+morphism equation schemes for which $\mathcal C$, with its $B_i$
+operations, is free on $S$.
+\end{proposition}
+\begin{proof}
+A morphism of $\mathcal C$ is represented by a $B_5$ term in
+$\mathcal F$. Equation~\eqref{eq:medial} and the nullary equation
+replace it by a $B_1$ term. Hence $p_i$ is surjective on hom-sets.
+For a substitution $\sigma:\mathcal F_i\to\mathcal F_i$, stability
+of $\rho$ gives a substitution $\bar\sigma:\mathcal C\to\mathcal C$
+with the same assignment on $S$. The strict functors $p_i\sigma$
+and $\bar\sigma p_i$ agree on $S$, so freeness gives their equality.
+This proves stability of $\ker p_i$. Proposition~\ref{prop:converse}
+presents this kernel by schemes, and Proposition~\ref{prop:quotient}
+gives the asserted free model.
+\end{proof}
+
+Let $\mathbb T_i$ be the finite-limit theory of the $B_i$
+presentation, and let $j_i:\mathbb P\to\mathbb T_i$ be its graph
+functor. Write
+$q_{i,\rho}:\mathbb T_i\to\mathbb T_{i,\rho}$ for the extension
+by $E_{i,\rho}$. The associated model of $\mathcal C$ then has type
+$M^{(i)}_{\mathcal C}:\mathbb T_{i,\rho}\to\Set$.
+
+\begin{corollary}\label{cor:classical}
+Every substitution-stable quotient $\mathcal C=\mathcal F/\rho$
+has, for each $1\le i\le5$, the free-model description
+\[
+ M^{(i)}_{\mathcal C}\cong\Lan_{q_{i,\rho}j_i}X_S.
+\]
+\end{corollary}
+\begin{proof}
+Apply Proposition~\ref{prop:lower} and
+Proposition~\ref{prop:kan-quotient}.
+\end{proof}
+
+This applies to the fixed-period quotients $\mathcal Q_{r,k}$ and
+the maximal prime quotients $\mathcal P_\ell$ of
+\cite[Theorems~7.5 and~8.11]{ProofCategories}. Here $r\ge3$,
+$k$ ranges over the indices specified for the fixed-period family,
+and $\ell$ ranges over the primes. Taking $\rho$ to be the defining
+congruence gives their associated models as the Kan extensions in
+Corollary~\ref{cor:classical}. Their classical consequence relations,
+repetition periods and incomparability under faithful $B_i$
+interpretations are established in those theorems. Such interpretations
+may preserve the operations through coherent isomorphisms; the
+free-model universal properties above use strict morphisms of models.
+
+\begin{thebibliography}{9}
+\bibitem{Kelly}
+G.~M. Kelly, ``Structures defined by finite limits in the enriched
+context, I,'' \emph{Cahiers de Topologie et G\'eom\'etrie Diff\'erentielle}
+\textbf{23} (1982), 3--42.
+\url{https://www.numdam.org/article/CTGDC_1982__23_1_3_0.pdf}.
+
+\bibitem{Strassburger}
+L. Stra\ss burger, ``On the axiomatisation of Boolean categories with
+and without medial,'' \emph{Theory and Applications of Categories}
+\textbf{18} (2007), 536--601.
+\url{https://arxiv.org/abs/cs/0512086}.
+
+\bibitem{ProofCategories}
+F. Lengyel, \emph{Free classical proof categories and proof identity},
+version 43, November 14, 2026.
+\href{https://github.com/flengyel/Free-Classical-Proof-Categories/blob/bd4d6c7ac2820683117f91235a40b7cf766fa148/manuscript/free-classical-proof-categories.pdf}{Source and PDF at commit \texttt{bd4d6c7}}.
+\end{thebibliography}
+\end{document}
